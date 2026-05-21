@@ -1,0 +1,39 @@
+model:
+  weights_path: "modelo_cifar10_resnet_best.h5"
+  image_size: 32
+  num_classes: 10
+  architecture:
+    type: "cifar_resnet_v1"
+    depth: 20
+  preprocessing:
+    mode: "divide_255"
+
+inference:
+  class_names:
+    - airplane
+    - automobile
+    - bird
+    - cat
+    - deer
+    - dog
+    - frog
+    - horse
+    - ship
+    - truck
+  prediction_every_n_frames: 4
+  top_k: 3
+
+tello:
+  host: "192.168.10.1"
+  command_timeout_seconds: 10
+  show_battery_on_start: true
+  auto_takeoff: true
+  land_on_exit: true
+  minimum_battery_for_takeoff: 25
+
+display:
+  window_name: "Tello CIFAR-10 Classifier"
+  font_scale: 0.7
+  line_height: 28
+  text_color_bgr: [0, 255, 0]
+  alert_color_bgr: [0, 0, 255]

@@ -208,3 +208,7 @@ If you want, the next iteration can also add:
 - automatic frame capture of predictions
 - keyboard controls for the drone
 - logging predictions to disk
+
+## Collaborators
+
+Guillermo Carlos Guerrero Camargo

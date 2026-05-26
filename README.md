@@ -16,7 +16,7 @@ This project connects to a DJI Tello drone, reads the live camera stream, and ru
 ## Project layout
 
 ```text
-hands/
+ez-cifar-tello/
 ├── config.yaml
 ├── modelo_cifar10_resnet_best.h5   <- place your model here
 ├── requirements.txt
@@ -69,10 +69,11 @@ If your trained network was ResNet-32, ResNet-44, or ResNet-56, change `model.ar
 
 ## Install dependencies
 
-Your current virtual environment already exists, but TensorFlow is not installed yet. Also, TensorFlow `2.15.1` needs `numpy 1.26.4`, so the environment should use the versions in `requirements.txt`.
+Create and activate a virtual environment, then install the pinned dependencies:
 
-```powershell
-.\.venv\Scripts\Activate.ps1
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
@@ -97,14 +98,16 @@ If you want a different location, change `model.weights_path` in `config.yaml`.
 
 Camera-only mode:
 
-```powershell
-.\.venv\Scripts\python.exe run.py --no-takeoff
+```bash
+source .venv/bin/activate
+python run.py --no-takeoff
 ```
 
 Takeoff and hover mode:
 
-```powershell
-.\.venv\Scripts\python.exe run.py --takeoff
+```bash
+source .venv/bin/activate
+python run.py --takeoff
 ```
 
 If you run without a flag, the app uses whatever is set in `config.yaml`.
@@ -174,7 +177,7 @@ These satisfy `(depth - 2) % 6 == 0`.
 
 Install the requirements:
 
-```powershell
+```bash
 pip install -r requirements.txt
 ```
 
@@ -195,23 +198,9 @@ Check:
 - no other app is connected to the drone
 - firewall is not blocking the stream
 
-## Next step after this
-
-Once you paste the `.h5` file into the folder, we can validate whether it loads as:
-
-- a full saved model
-- or weights for the fallback ResNet
-
-If you want, the next iteration can also add:
-
-- confidence thresholding
-- automatic frame capture of predictions
-- keyboard controls for the drone
-- logging predictions to disk
-
 ## Collaborators
 
-Guillermo Carlos Guerrero Camargo
-Andrea Elizabeth Gongora Tun
-erikjmm14
-Jonathan Josefat Campos Sanchez
+- Guillermo Carlos Guerrero Camargo
+- Andrea Elizabeth Gongora Tun
+- erikjmm14
+- Jonathan Josefat Campos Sanchez
